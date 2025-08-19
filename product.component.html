@@ -1,0 +1,44 @@
+<section aria-labelledby="products-heading">
+  <div class="toolbar">
+    <h2 id="products-heading">Products</h2>
+    <div class="filters">
+      <input type="search" ng-model="$ctrl.query" placeholder="Search products…" aria-label="Search products" />
+      <select ng-model="$ctrl.sortKey" aria-label="Sort products">
+        <option value="name">Sort: Name</option>
+        <option value="-price">Sort: Price (High → Low)</option>
+        <option value="price">Sort: Price (Low → High)</option>
+        <option value="-stock">Sort: Stock (High → Low)</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="toast" ng-if="$ctrl.toast">{{$ctrl.toast}}</p>
+
+  <div class="product-grid">
+    <article class="product-card" ng-repeat="product in $ctrl.products | filter:$ctrl.query | orderBy:$ctrl.sortKey">
+      <figure class="media">
+        <img ng-src="{{product.image}}" alt="{{product.name}}" loading="lazy" />
+      </figure>
+      <div class="content">
+        <header>
+          <h3 class="title">{{product.name}}</h3>
+          <p class="desc">{{product.description}}</p>
+        </header>
+        <div class="meta">
+          <span class="price">₹{{product.price}}</span>
+          <span class="stock-badge" ng-class="{'is-out': product.stock <= 0, 'is-low': product.stock > 0 && product.stock <= 3}">
+            {{ product.stock > 0 ? (product.stock <= 3 ? ('Only ' + product.stock + ' left') : (product.stock + ' in stock')) : 'Out of stock' }}
+          </span>
+        </div>
+        <div class="actions">
+          <button
+            class="btn"
+            ng-click="$ctrl.addToCart(product)"
+            ng-disabled="product.stock <= 0">
+            {{ product.stock > 0 ? 'Add to Cart' : 'Out of Stock' }}
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>

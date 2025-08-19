@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="ecommerceApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sweetoo’s Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+  <script src="app.js"></script>
+  <script src="product.data.js"></script>
+  <script src="product.service.js"></script>
+  <script src="product.component.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="container">
+      <h1 class="brand">Sweetoo’s Store <span aria-hidden="true">🛒</span></h1>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="#" class="nav-link is-active">Home</a>
+        <a href="#" class="nav-link">Deals</a>
+        <a href="#" class="nav-link">Cart</a>
+        <a href="#" class="nav-link">Profile</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <product-list></product-list>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>© <span id="year"></span> Sweetoo’s Store. Built with AngularJS.</p>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
